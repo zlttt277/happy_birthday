@@ -63,3 +63,25 @@ body {
     line-height: 1.7;
     font-size: 0.95rem;
 }
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+.pages {
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+}
+
+.page {
+    height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* 测试用：给每一页不同的颜色，之后会删掉 */
+.page:nth-child(2) { background: #ffd6e0; }
+.page:nth-child(3) { background: #d6eaff; }
+.page:nth-child(4) { background: #e0ffd6; }
