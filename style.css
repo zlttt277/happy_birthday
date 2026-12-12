@@ -1,0 +1,65 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(180deg, #ffd8e4, #fff5e6);
+    color: #5a3e4b;
+}
+
+.hero {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.hint {
+   position: absolute;
+   bottom: 40px;
+   opacity: 0.6;
+   animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+   0%, 100% { transform: translateY(0); }
+   50%      { transform: translateY(10px); }
+}
+
+.content {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+}
+
+.card {
+    background:#fff;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+}
+
+.caption {
+    margin-top: 12px;
+    padding: 0 4px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
