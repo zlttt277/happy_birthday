@@ -27,7 +27,7 @@ body {
 
 .hint {
    position: absolute;
-   bottom: 40px;
+   bottom: 80px;
    opacity: 0.6;
    animation: bounce 1.5s infinite;
 }
@@ -125,39 +125,73 @@ html, body {
     scroll-snap-align: center;
 }
 
+/* ===== 最后一页：一整封信 ===== */
 .ending {
-    /* 竖向排列 */
-    flex-direction: column;
-    /* 居中！ */
-    text-align: center;
     padding: 24px;
 }
 
-.ending h1 {
-    font-size: 3rem;
-    margin-bottom: 32px;
+/* 信纸 */
+.letter {
+    width: 100%;
+    max-width: 600px;
+    /* 最多占屏幕 80% 高，放不下就在信纸里面滚动 */
+    max-height: 80dvh;
+    overflow-y: auto;
+
+    padding: 28px 24px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-.ending h2 {
-    font-size: 1.5rem;
-    line-height: 2;
+/* 称呼 + 大标题 */
+.title-block {
+    margin-bottom: 24px;
 }
 
 .title-block .to {
     text-align: left;
+    font-size: 1.3rem;
 }
 
-.myName h2 {
-    margin-top: 6px;
+.title-block h1 {
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/* 正文 */
+.letter p {
+    /* 首行空两格 */
+    text-indent: 2em;
+    /* 两端对齐 */
+    text-align: justify;
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+/* 祝福 */
+.wishes {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.wishes h2 {
+    font-size: 1.2rem;
+    line-height: 2;
+}
+
+/* 署名 */
+.myName {
+    text-align: right;
+    margin-top: 24px;
 }
 
 .myName h3 {
-    text-align: right;
-    margin-top: 8px;
+    line-height: 1.6;
 }
 
 .start-btn {
-    margin-top: 28px;
+    /* margin-top: 28px; */
     padding: 12px 28px;
     border: none;
     border-radius: 999px;
@@ -165,8 +199,27 @@ html, body {
     color: #5a3e4b;
     font-size: 1rem;
     cursor: pointer;
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%);
+    z-index: 10;
+    transition: bottom 0.4s ease;
 }
 
 .start-btn:hover {
     background-color: #fff9f9;
+}
+
+.start-btn.on-hero {
+  bottom: calc(50% - 180px);
+}
+
+.middle {
+    /* 竖向排列 */
+    flex-direction: column;
+    /* 居中！ */
+    text-align: center;
+    /* padding: 24px; */
+    gap: 16px;
 }
